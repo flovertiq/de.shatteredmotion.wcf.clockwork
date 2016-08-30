@@ -1,0 +1,10 @@
+# Package Builds
+de.frantzenflorian.wcf.clockwork.tar
+
+# Composer
+composer.phar
+composer.lock
+vendor/
+
+# Node
+node_modules
