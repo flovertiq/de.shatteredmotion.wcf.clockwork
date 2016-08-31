@@ -1,9 +1,8 @@
 # Package Builds
-de.frantzenflorian.wcf.clockwork.tar
+de.shatteredmotion.wcf.clockwork.tar
 
 # Composer
 composer.phar
-composer.lock
 vendor/
 
 # Node
