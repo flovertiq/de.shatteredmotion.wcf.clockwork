@@ -26,6 +26,11 @@ use wcf\system\exception\IllegalLinkException;
 class ClockworkAction extends AbstractAjaxAction
 {
     /**
+     * {@inheritdoc}
+     */
+    public $neededModules = ['ENABLE_DEBUG_MODE'];
+
+    /**
      * Identifier of the clockwork entry.
      *
      * @var string

@@ -20,15 +20,6 @@ use wcf\system\request\RequestHandler;
  * Data source for woltlab suite core.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
- *
- * @todo   routes
- * @todo   response time
- * @todo   response status?
- * @todo   emails
- * @todo   notice about job pushed on the background queue?
- * @todo   don't collect data in cli?
- * @todo   clockwork timeline entry?
- * @todo   http requests
  */
 class WSCDataSource extends DataSource
 {
@@ -69,21 +60,5 @@ class WSCDataSource extends DataSource
     public function getTimeline()
     {
         return $this->timeline;
-    }
-
-    /**
-     * End the framework initialization timeline event.
-     *
-     * @throws \RuntimeException
-     */
-    public function frameworkInitialized()
-    {
-        static $finalized = false;
-        if ($finalized) {
-            throw new \RuntimeException('The framework initialisation event ended already.');
-        }
-
-        $this->timeline->endEvent('initialisation');
-        $finalized = true;
     }
 }

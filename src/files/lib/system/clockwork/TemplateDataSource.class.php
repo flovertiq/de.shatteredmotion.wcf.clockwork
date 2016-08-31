@@ -16,7 +16,7 @@ use Clockwork\Request\Request;
 use Clockwork\Request\Timeline;
 
 /**
- * TODO
+ * Data source for the framework's template engine.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */

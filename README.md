@@ -7,21 +7,22 @@ Clockwork for WoltLab Suite Core
 for PHP development.
 
 Clockwork extends the Chrome Developer Tools with a new panel providing all
-kinds of information useful for debugging and profiling your WSC Application,
-including information on request, headers, GET and POST data, cookies, session
-data, database queries, routes, visualisation of application runtime and more.
+kinds of information useful for debugging and profiling your WSC application,
+including information on headers, GET and POST data, cookies, session data,
+database queries, routes, visualisation of application runtime and more.
 
 Installation
 ------------
 
 It is recommended to use a prebuild package of _Clockwork for WoltLab Suite
 Core_, which can be found under
-[releases](https://github.com/shatteredmotion/de.shatteredmotion.wcf.clockwork/releases).
+[releases](https://github.com/ShatteredMotion/de.shatteredmotion.wcf.clockwork/releases).
 
 **Warning**: Only install this package into a development environment and not
-in a production system as it may expose sensible data to other users!
+in a production system as it may expose sensible data including passwords to
+other users!
 
-To use Clockwork, you must active the debug mode in your application's acp.
+To use Clockwork, you must activate the debug mode in your application's acp.
 Otherwise, the package won't collect data about the current request and won't
 send any information to the clockwork chrome extension.
 
@@ -51,6 +52,9 @@ ClockworkUtil::endEvent('my event');
 
 ### Log
 
+The log tab includes infos about various events of the application lifecycle
+like executed cronjobs.
+
 You can push own log entries with all log levels described in
 [PSR-3](http://www.php-fig.org/psr/psr-3/) to clockwork:
 
@@ -73,8 +77,8 @@ ClockworkUtil::debug('Debug');
 
 **Note**: Clockwork cannot log queries made during the session initialization.
 Therefore, the framework's benchmark function may list up to three additional
-queries before the first query listed by clockwork. However, clockwork
-therefore can list queries made during the shutdown process of the framework,
+queries before the first query listed by clockwork. On the other hand,
+clockwork can list queries made during the shutdown process of the framework,
 which are not included in the benchmark function. Therefore, the query count
 between clockwork and the framework's benchmark function may differ. All
 relevant queries of third party packages, however, are fully logged.

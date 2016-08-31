@@ -15,7 +15,7 @@ use Clockwork\DataSource\DataSource;
 use Clockwork\Request\Request;
 
 /**
- * TODO
+ * Data source for database queries made with the framework's database system.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */

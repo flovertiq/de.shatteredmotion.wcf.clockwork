@@ -31,7 +31,7 @@ class FrameworkInitializedClockworkListener implements IParameterizedEventListen
     {
         $this->registerTemplateEngineProxy();
 
-        Clockwork::getInstance()->getWSCDataSource()->frameworkInitialized();
+        Clockwork::getInstance()->getWSCDataSource()->getTimeline()->endEvent('initialisation');
     }
 
     private function registerTemplateEngineProxy()

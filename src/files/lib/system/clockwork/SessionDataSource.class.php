@@ -16,7 +16,7 @@ use Clockwork\Request\Request;
 use wcf\system\WCF;
 
 /**
- * TODO
+ * Data source for the framework's own session system.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */

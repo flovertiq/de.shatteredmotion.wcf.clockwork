@@ -105,6 +105,8 @@ class Clockwork extends SingletonFactory
     }
 
     /**
+     * Send headers related to clockwork.
+     *
      * @internal
      */
     public function sendHeaders()
