@@ -188,7 +188,18 @@ class ClockworkTemplateEngineProxy extends TemplateEngine
      */
     public function fetch($templateName, $application = 'wcf', array $variables = [], $sandbox = false)
     {
-        return $this->templateEngine->fetch($templateName, $application, $variables, $sandbox);
+        $currentVariables = array_merge($this->templateEngine->v, $variables);
+
+        $returnValue = $this->templateEngine->fetch($templateName, $application, $variables, $sandbox);
+
+        $data = [
+            'metaData' => $this->templateEngine->getMetaData($templateName, $this->templateEngine->getMetaDataFilename($templateName)),
+            'variables' => $currentVariables,
+        ];
+        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        Clockwork::getInstance()->getTemplateDataSource()->addViewEvent($application.'.'.$templateName, $data);
+
+        return $returnValue;
     }
 
     /**
@@ -278,15 +289,14 @@ class ClockworkTemplateEngineProxy extends TemplateEngine
      */
     public function display($templateName, $application = 'wcf', $sendHeaders = true)
     {
-        $variables = $this->templateEngine->v;
+        $currentVariables = $this->templateEngine->v;
 
         $this->templateEngine->display($templateName, $application, $sendHeaders);
 
         $data = [
             'metaData' => $this->templateEngine->getMetaData($templateName, $this->templateEngine->getMetaDataFilename($templateName)),
-            'variables' => $variables,
+            'variables' => $currentVariables,
         ];
-
         /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
         Clockwork::getInstance()->getTemplateDataSource()->addViewEvent($application.'.'.$templateName, $data);
     }
