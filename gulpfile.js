@@ -3,6 +3,8 @@ var tar = require('gulp-tar');
 var mergeStream = require('merge-stream');
 var rename = require('gulp-rename');
 
+const PLUGIN_NAME = 'de.shatteredmotion.wcf.clockwork';
+
 gulp.task('default', function () {
     // We only want to include the library files we actually need in the final
     // package rather then including tons of unused files (e.g. support for
@@ -36,6 +38,10 @@ gulp.task('default', function () {
 
     mergeStream(gulp.src(['src/**/*', '!src/files{,/**}']))
         .add(files)
-        .pipe(tar('de.shatteredmotion.wcf.clockwork.tar'))
+        .pipe(tar(PLUGIN_NAME + '.tar'))
         .pipe(gulp.dest('./'));
+});
+
+gulp.task('watch', ['default'], function() {
+    gulp.watch('src/**/*', ['default']);
 });
