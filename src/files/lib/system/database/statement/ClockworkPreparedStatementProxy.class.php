@@ -14,7 +14,7 @@ namespace wcf\system\database\statement;
 use wcf\system\clockwork\Clockwork;
 
 /**
- * Proxy for a database prepared statement to log queries.
+ * Proxy for a prepared database statement to log queries.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */
@@ -23,6 +23,8 @@ class ClockworkPreparedStatementProxy extends PreparedStatement
     private $preparedStatement;
 
     /**
+     * Initializes the prepared statement proxy.
+     *
      * @param PreparedStatement $preparedStatement
      */
     public function __construct(PreparedStatement $preparedStatement)
@@ -83,7 +85,7 @@ class ClockworkPreparedStatementProxy extends PreparedStatement
      */
     public function fetchObject($className)
     {
-        return $this->fetchObject($className);
+        return $this->preparedStatement->fetchObject($className);
     }
 
     /**

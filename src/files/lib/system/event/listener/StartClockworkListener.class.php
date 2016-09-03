@@ -33,8 +33,8 @@ class StartClockworkListener implements IParameterizedEventListener
 
     private function initializeClockwork()
     {
-        // Create the clockwork instance so all everything is initialized at
-        // this point.
+        // Create the clockwork instance so everything is initialized at this
+        // point.
         $clockwork = Clockwork::getInstance();
 
         // Notice: This will set clockwork headers even when the collection of

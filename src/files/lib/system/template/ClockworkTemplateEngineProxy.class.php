@@ -19,12 +19,12 @@ use wcf\system\clockwork\Clockwork;
  *
  * You should never directly get the singleton instance of this template
  * engine. In fact, the clockwork template engine only is a singleton factory
- * since it is required by WSC. Ideally, we only would implement an interface
+ * since it is required by WSC. Ideally, we would only implement an interface
  * and save us a lot of trouble here.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */
-class ClockworkTemplateEngineProxy extends TemplateEngine
+final class ClockworkTemplateEngineProxy extends TemplateEngine
 {
     /**
      * @var TemplateEngine
@@ -35,7 +35,8 @@ class ClockworkTemplateEngineProxy extends TemplateEngine
      * Set the template engine to wrap.
      *
      * Notice: This method changes the compiler object of the given template
-     * engine.
+     * engine to this template engine and injects a proxy compiler object into
+     * the given template engine.
      *
      * @param \wcf\system\template\TemplateEngine $templateEngine
      */
@@ -48,10 +49,17 @@ class ClockworkTemplateEngineProxy extends TemplateEngine
         // object. However, we cannot set the clockwork template engine as
         // responsible engine for the compiler while preserving the lazy
         // initialization.
-        $compiler = new TemplateCompiler($this);
+        $compiler = $templateEngine->getCompiler();
+        $templateProperty = new \ReflectionProperty($compiler, 'template');
+        $templateProperty->setAccessible(true);
+        $templateProperty->setValue($compiler, $this);
+        $templateProperty->setAccessible(false);
+
+        // Proxy the compiler on the template engine to log compilation of
+        // templates.
         $compilerObjProperty = new \ReflectionProperty($templateEngine, 'compilerObj');
         $compilerObjProperty->setAccessible(true);
-        $compilerObjProperty->setValue($templateEngine, $compiler);
+        $compilerObjProperty->setValue($templateEngine, new ClockworkTemplateCompilerProxy($compiler));
         $compilerObjProperty->setAccessible(false);
     }
 

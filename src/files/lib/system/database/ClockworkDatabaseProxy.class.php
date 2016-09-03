@@ -14,8 +14,7 @@ namespace wcf\system\database;
 use wcf\system\database\statement\ClockworkPreparedStatementProxy;
 
 /**
- * Wrapper around a database object to log queries and their bindings in
- * clockwork.
+ * Proxy for a database object to log queries and their bindings in clockwork.
  *
  * Even though the benchmark function of the framework does provide a list of
  * all queries made to the database, making this proxy approach unnecessary, it
