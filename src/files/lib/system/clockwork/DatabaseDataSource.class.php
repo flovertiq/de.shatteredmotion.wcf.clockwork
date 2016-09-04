@@ -12,7 +12,10 @@
 namespace wcf\system\clockwork;
 
 use Clockwork\DataSource\DataSource;
+use Clockwork\Helpers\StackFrame;
+use Clockwork\Helpers\StackTrace;
 use Clockwork\Request\Request;
+use wcf\data\DatabaseObject;
 
 /**
  * Data source for database queries made with the framework's database system.
@@ -45,6 +48,7 @@ class DatabaseDataSource extends DataSource
         $this->databaseQueries[] = [
             'query' => $this->createRunnableQuery($query, $parameters),
             'duration' => $duration,
+            'model' => $this->guessModelName()
         ];
     }
 
@@ -87,5 +91,23 @@ class DatabaseDataSource extends DataSource
             default:
                 return $parameter;
         }
+    }
+
+    private function guessModelName()
+    {
+        // We try to guess the model name by searching the stacktrace for the
+        // first database object. This is not reliable to find the correct
+        // name, but rather the last model involved in retrieving the data from
+        // the database.
+        $stackTrace = new StackTrace();
+        $first = $stackTrace->first(function(StackFrame $frame) {
+            return ($frame->class !== 'wcf\data\DatabaseObject' && $frame->class !== 'wcf\data\DatabaseObjectEditor' && $frame->object instanceof DatabaseObject);
+        });
+
+        if ($first) {
+            return $first->class;
+        }
+
+        return '';
     }
 }
