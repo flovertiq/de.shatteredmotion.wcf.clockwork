@@ -23,6 +23,11 @@ use wcf\system\WCF;
 class StartClockworkListener implements IParameterizedEventListener
 {
     /**
+     * @var Clockwork
+     */
+    private $clockwork;
+
+    /**
      * {@inheritdoc}
      */
     public function execute($eventObj, $className, $eventName, array &$parameters)
@@ -35,7 +40,7 @@ class StartClockworkListener implements IParameterizedEventListener
     {
         // Create the clockwork instance so everything is initialized at this
         // point.
-        $clockwork = Clockwork::getInstance();
+        $this->clockwork = Clockwork::getInstance();
 
         // Notice: This will set clockwork headers even when the collection of
         // data is disabled afterwards. There is no reliable and universal way
@@ -46,12 +51,12 @@ class StartClockworkListener implements IParameterizedEventListener
         // This leads to a few obsolete requests to the clockwork endpoint to
         // fetch the collected data about a request, which the clockwork client
         // systems silently ignore.
-        $clockwork->sendHeaders();
+        $this->clockwork->sendHeaders();
     }
 
     private function registerDatabaseProxy()
     {
-        $databaseProxy = new ClockworkDatabaseProxy(WCF::getDB());
+        $databaseProxy = new ClockworkDatabaseProxy(WCF::getDB(), $this->clockwork->getDatabaseDataSource());
 
         // bypass protected visibility of \wcf\system\WCF::$dbObj
         $dbObjProperty = new \ReflectionProperty(WCF::class, 'dbObj');

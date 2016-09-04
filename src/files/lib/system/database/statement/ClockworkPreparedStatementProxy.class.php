@@ -11,7 +11,7 @@
 
 namespace wcf\system\database\statement;
 
-use wcf\system\clockwork\Clockwork;
+use wcf\system\clockwork\DatabaseDataSource;
 
 /**
  * Proxy for a prepared database statement to log queries.
@@ -20,6 +20,7 @@ use wcf\system\clockwork\Clockwork;
  */
 class ClockworkPreparedStatementProxy extends PreparedStatement
 {
+    private $dataSource;
     private $preparedStatement;
 
     /**
@@ -27,9 +28,10 @@ class ClockworkPreparedStatementProxy extends PreparedStatement
      *
      * @param PreparedStatement $preparedStatement
      */
-    public function __construct(PreparedStatement $preparedStatement)
+    public function __construct(PreparedStatement $preparedStatement, DatabaseDataSource $dataSource)
     {
         $this->preparedStatement = $preparedStatement;
+        $this->dataSource = $dataSource;
     }
 
     /**
@@ -50,8 +52,7 @@ class ClockworkPreparedStatementProxy extends PreparedStatement
         $endTime = microtime(true);
         $duration = $endTime - $startTime;
 
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
-        Clockwork::getInstance()->getDatabaseDataSource()->logQuery($this->preparedStatement->getSQLQuery(), $parameters, $duration);
+        $this->dataSource->logQuery($this->preparedStatement->getSQLQuery(), $parameters, $duration);
 
         return $result;
     }

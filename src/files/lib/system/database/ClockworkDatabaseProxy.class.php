@@ -11,6 +11,7 @@
 
 namespace wcf\system\database;
 
+use wcf\system\clockwork\DatabaseDataSource;
 use wcf\system\database\statement\ClockworkPreparedStatementProxy;
 
 /**
@@ -28,13 +29,16 @@ use wcf\system\database\statement\ClockworkPreparedStatementProxy;
 class ClockworkDatabaseProxy extends Database
 {
     private $databaseObj;
+    private $dataSource;
 
     /**
-     * @param Database $database
+     * @param Database           $database
+     * @param DatabaseDataSource $dataSource
      */
-    public function __construct(Database $database)
+    public function __construct(Database $database, DatabaseDataSource $dataSource)
     {
         $this->databaseObj = $database;
+        $this->dataSource = $dataSource;
     }
 
     /**
@@ -84,7 +88,7 @@ class ClockworkDatabaseProxy extends Database
     {
         $preparedStatement = $this->databaseObj->prepareStatement($statement, $limit, $offset);
 
-        return new ClockworkPreparedStatementProxy($preparedStatement);
+        return new ClockworkPreparedStatementProxy($preparedStatement, $this->dataSource);
     }
 
     /**
