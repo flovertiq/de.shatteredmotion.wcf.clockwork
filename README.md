@@ -83,11 +83,6 @@ which are not included in the benchmark function. Therefore, the query count
 between clockwork and the framework's benchmark function may differ. All
 relevant queries of third party packages, however, are fully logged.
 
-Clockwork saves the bindings of placeholders when executing a request. Those
-bindings, however, are not yet visible in the clockwork chrome extension. You
-can find the bindings in the json file for the request of interest under
-`cache/clockwork` within the WSC directory.
-
 ### Cookies
 
 List of all cookies which where send by the client with the current request.

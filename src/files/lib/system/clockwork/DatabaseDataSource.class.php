@@ -37,15 +37,55 @@ class DatabaseDataSource extends DataSource
      * Log a new query.
      *
      * @param string  $query
-     * @param mixed[] $bindings
+     * @param mixed[] $parameters
      * @param float   $duration
      */
-    public function logQuery($query, $bindings, $duration)
+    public function logQuery($query, array $parameters, $duration)
     {
         $this->databaseQueries[] = [
-            'query' => $query,
-            'bindings' => $bindings,
+            'query' => $this->createRunnableQuery($query, $parameters),
             'duration' => $duration,
         ];
+    }
+
+    private function createRunnableQuery($query, array $parameters)
+    {
+        /** @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L286 */
+        $i = 0;
+        if (!array_key_exists(0, $parameters) && array_key_exists(1, $parameters)) {
+            $i = 1;
+        }
+
+        $result = preg_replace_callback('/\?|((?<!:):[a-z0-9_]+)/i', function ($matches) use ($parameters, &$i) {
+            $key = substr($matches[0], 1);
+            if (!array_key_exists($i, $parameters) && (false === $key || !array_key_exists($key, $parameters))) {
+                return $matches[0];
+            }
+
+            $value = array_key_exists($i, $parameters) ? $parameters[$i] : $parameters[$key];
+            $i++;
+
+            return self::escapeParameter($value);
+        }, $query);
+
+        return $result;
+    }
+
+    private static function escapeParameter($parameter)
+    {
+        /** @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L245 */
+        switch (true) {
+            case is_string($parameter):
+                return "'".addslashes($parameter)."'";
+
+            case null === $parameter:
+                return 'NULL';
+
+            case is_bool($parameter):
+                return ($parameter ? '1' : '0');
+
+            default:
+                return $parameter;
+        }
     }
 }
