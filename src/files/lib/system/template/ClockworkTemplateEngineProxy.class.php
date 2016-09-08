@@ -53,14 +53,12 @@ final class ClockworkTemplateEngineProxy extends TemplateEngine
         $templateProperty = new \ReflectionProperty($compiler, 'template');
         $templateProperty->setAccessible(true);
         $templateProperty->setValue($compiler, $this);
-        $templateProperty->setAccessible(false);
 
         // Proxy the compiler on the template engine to log compilation of
         // templates.
         $compilerObjProperty = new \ReflectionProperty($templateEngine, 'compilerObj');
         $compilerObjProperty->setAccessible(true);
         $compilerObjProperty->setValue($templateEngine, new ClockworkTemplateCompilerProxy($compiler));
-        $compilerObjProperty->setAccessible(false);
     }
 
     /**

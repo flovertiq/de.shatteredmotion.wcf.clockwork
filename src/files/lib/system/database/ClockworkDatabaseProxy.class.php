@@ -184,7 +184,6 @@ class ClockworkDatabaseProxy extends Database
             $dbObjProperty = new \ReflectionProperty($editor, 'dbObj');
             $dbObjProperty->setAccessible(true);
             $dbObjProperty->setValue($editor, $this);
-            $dbObjProperty->setAccessible(false);
         }
 
         return $this->databaseObj->getEditor();

@@ -38,7 +38,6 @@ class SessionDataSource extends DataSource
         $variablesProperty = new \ReflectionProperty(WCF::getSession(), 'variables');
         $variablesProperty->setAccessible(true);
         $variables = $variablesProperty->getValue(WCF::getSession());
-        $variablesProperty->setAccessible(false);
 
         return $this->removePasswords($this->replaceUnserializable($variables));
     }

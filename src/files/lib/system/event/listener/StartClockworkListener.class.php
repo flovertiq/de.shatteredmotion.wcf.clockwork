@@ -62,6 +62,5 @@ class StartClockworkListener implements IParameterizedEventListener
         $dbObjProperty = new \ReflectionProperty(WCF::class, 'dbObj');
         $dbObjProperty->setAccessible(true);
         $dbObjProperty->setValue($databaseProxy);
-        $dbObjProperty->setAccessible(false);
     }
 }

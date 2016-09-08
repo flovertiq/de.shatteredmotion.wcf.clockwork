@@ -43,6 +43,5 @@ class FrameworkInitializedClockworkListener implements IParameterizedEventListen
         $tplObjProperty = new \ReflectionProperty(WCF::class, 'tplObj');
         $tplObjProperty->setAccessible(true);
         $tplObjProperty->setValue($engineWrapper);
-        $tplObjProperty->setAccessible(false);
     }
 }
