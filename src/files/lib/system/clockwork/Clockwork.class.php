@@ -19,8 +19,7 @@ use wcf\system\SingletonFactory;
 use Zend\Loader\StandardAutoloader;
 
 /**
- * Wrapper around the clockwork instance since woltlab suite core does not
- * provide a service provider of any kind.
+ * Wrapper around the clockwork instance.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */

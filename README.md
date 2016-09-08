@@ -36,7 +36,10 @@ General data about the selected request like request headers.
 ### Timeline
 
 Key events of the lifecycle of a request to your application, including
-framework initialization, calling the controller and many more.
+- time to initialize the framework
+- time spend in the controller
+- rendering of boxes
+- compiling templates
 
 You can push own timeline entries to clockwork:
 
@@ -97,10 +100,10 @@ Under the `Views` tab, you can find a list of all templates rendered by the
 framework during the selected request, as well as the available template
 variables and their values.
 
-**Note**: WoltLab Suite Core uses static includes when possible to inline
-included templates on compile-time into the compiled template file. Therefore,
-the views tab usually only lists the root template which is rendered. A list of
-included templates is available in the data field for each rendered template.
+**Note**: WoltLab Suite Core uses static includes to inline included templates
+on compile-time into the compiled template file. Therefore, the views tab
+usually only lists the root template. A list of included templates is available
+as part of the meta data in the data field for each template.
 
 Build
 -----
@@ -128,8 +131,8 @@ gulp
 
 This will grab required library files installed by composer, moves them into
 the correct place within the source code of the package and creates a package
-archive named `de.shatteredmotion.wcf.clockwork.tar` at the route of this
-repository for WoltLab Suite Core.
+archive named `de.shatteredmotion.wcf.clockwork.tar` at the root of this
+repository.
 
 License
 -------

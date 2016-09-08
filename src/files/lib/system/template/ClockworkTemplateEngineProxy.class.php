@@ -14,13 +14,12 @@ namespace wcf\system\template;
 use wcf\system\clockwork\Clockwork;
 
 /**
- * Wraps a template engine to intersect rendering calls to add a view event to
- * clockwork.
+ * Proxy around a template engine to intersect rendering calls to add a view
+ * event to clockwork.
  *
  * You should never directly get the singleton instance of this template
  * engine. In fact, the clockwork template engine only is a singleton factory
- * since it is required by WSC. Ideally, we would only implement an interface
- * and save us a lot of trouble here.
+ * since it is required by WSC.
  *
  * @author Florian Frantzen <shatteredmotion@icloud.com>
  */
@@ -314,7 +313,6 @@ final class ClockworkTemplateEngineProxy extends TemplateEngine
     {
         // Since we only wrap the actual template engine, we don't need any
         // initialization. In fact, the clockwork template engine only is a
-        // singleton factory since it is required by WSC. Ideally, we only
-        // would implement an interface and save us a lot of trouble here.
+        // singleton factory since it is required by WSC.
     }
 }

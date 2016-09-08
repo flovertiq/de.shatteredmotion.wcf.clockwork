@@ -26,7 +26,8 @@ class ClockworkPreparedStatementProxy extends PreparedStatement
     /**
      * Initializes the prepared statement proxy.
      *
-     * @param PreparedStatement $preparedStatement
+     * @param PreparedStatement  $preparedStatement
+     * @param DatabaseDataSource $dataSource
      */
     public function __construct(PreparedStatement $preparedStatement, DatabaseDataSource $dataSource)
     {
