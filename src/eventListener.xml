@@ -75,7 +75,7 @@
             <eventclassname>wcf\system\session\SessionFactory</eventclassname>
             <eventname>beforeInit</eventname>
             <listenerclassname>wcf\system\event\listener\StartClockworkListener</listenerclassname>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -83,7 +83,7 @@
             <eventclassname>wcf\system\session\ACPSessionFactory</eventclassname>
             <eventname>beforeInit</eventname>
             <listenerclassname>wcf\system\event\listener\StartClockworkListener</listenerclassname>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
 
@@ -95,7 +95,7 @@
             <eventclassname>wcf\system\WCF</eventclassname>
             <eventname>initialized</eventname>
             <listenerclassname>wcf\system\event\listener\FrameworkInitializedClockworkListener</listenerclassname>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -103,7 +103,7 @@
             <eventclassname>wcf\system\WCFACP</eventclassname>
             <eventname>initialized</eventname>
             <listenerclassname>wcf\system\event\listener\FrameworkInitializedClockworkListener</listenerclassname>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
 
@@ -116,7 +116,7 @@
             <eventname>beforeLoadContent</eventname>
             <listenerclassname>wcf\system\event\listener\BoxLoadContentClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -125,7 +125,7 @@
             <eventname>beforeLoadContent</eventname>
             <listenerclassname>wcf\system\event\listener\BoxLoadContentClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -134,7 +134,7 @@
             <eventname>afterLoadContent</eventname>
             <listenerclassname>wcf\system\event\listener\BoxLoadContentClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>128</niceValue>
+            <nice>128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -143,7 +143,7 @@
             <eventname>afterLoadContent</eventname>
             <listenerclassname>wcf\system\event\listener\BoxLoadContentClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>128</niceValue>
+            <nice>128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
 
@@ -156,7 +156,7 @@
             <eventname>execute</eventname>
             <listenerclassname>wcf\system\event\listener\CronjobExecutedClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
         <eventlistener>
@@ -165,7 +165,7 @@
             <eventname>execute</eventname>
             <listenerclassname>wcf\system\event\listener\CronjobExecutedClockworkListener</listenerclassname>
             <inherit>1</inherit>
-            <niceValue>-128</niceValue>
+            <nice>-128</nice>
             <options>enable_debug_mode</options>
         </eventlistener>
     </import>
