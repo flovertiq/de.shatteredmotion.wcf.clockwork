@@ -140,7 +140,7 @@ class Clockwork extends SingletonFactory
         $zendLoader->registerNamespace('Psr\\Log', WCF_DIR.'lib/system/clockwork/library/psr/log/Psr/Log');
         $zendLoader->register();
 
-        // The file storage is a more practical solution then the database
+        // The file storage is a more practical solution than the database
         // storage, as the one shipped with clockwork requires a pdo instance
         // which is encapsulated in wsc's database layer and not easily
         // extractable.
@@ -169,7 +169,7 @@ class Clockwork extends SingletonFactory
         EventHandler::getInstance()->fireAction($this, 'customDataSources');
 
         // We need to save the collected data when the request is finished.
-        // Since it is common in WSC to end the execution rather then always
+        // Since it is common in WSC to end the execution rather than always
         // giving back control to the framework, and a suitable event does not
         // exist anyway, we have to do that in a separate shutdown function.
         register_shutdown_function(function () {

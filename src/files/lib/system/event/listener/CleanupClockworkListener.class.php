@@ -32,12 +32,10 @@ class CleanupClockworkListener implements IParameterizedEventListener
         $directory = DirectoryUtil::getInstance(WCF_DIR.'/cache/clockwork', false);
         $threshold = TIME_NOW - static::MAX_AGE;
 
-        foreach ($directory->getFileObjects() as $filename => $file) {
-            if ($file->getMTime() > $threshold) {
-                continue;
+        $directory->executeCallback(function($filename, \SplFileInfo $file) use ($threshold) {
+            if ($file->getMTime() < $threshold) {
+                unlink($filename);
             }
-
-            unlink($filename);
-        }
+        });
     }
 }
