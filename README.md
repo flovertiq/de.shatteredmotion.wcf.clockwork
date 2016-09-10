@@ -76,7 +76,14 @@ ClockworkUtil::info('Info');
 ClockworkUtil::debug('Debug');
 ```
 
-### Database Queries
+### Database
+
+List of all queries made during the selected request. All placeholders are
+replaced with their binding.
+
+**Tip**: Copy the query you are interested in and run an `EXPLAIN` statement in
+your database management tool (e.g. phpMyAdmin) to obtain further information
+why your query is slow, e.g. because no key is being used.
 
 **Note**: Clockwork cannot log queries made during the session initialization.
 Therefore, the framework's benchmark function may list up to three additional
