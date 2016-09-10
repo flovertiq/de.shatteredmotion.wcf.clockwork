@@ -16,6 +16,8 @@ use Clockwork\Helpers\StackFrame;
 use Clockwork\Helpers\StackTrace;
 use Clockwork\Request\Request;
 use wcf\data\DatabaseObject;
+use wcf\data\DatabaseObjectEditor;
+use wcf\data\DatabaseObjectList;
 
 /**
  * Data source for database queries made with the framework's database system.
@@ -101,11 +103,19 @@ class DatabaseDataSource extends DataSource
         // the database.
         $stackTrace = new StackTrace();
         $first = $stackTrace->first(function(StackFrame $frame) {
-            return ($frame->class !== 'wcf\data\DatabaseObject' && $frame->class !== 'wcf\data\DatabaseObjectEditor' && $frame->object instanceof DatabaseObject);
+            return ($frame->object instanceof DatabaseObject || $frame->object instanceof DatabaseObjectList);
         });
 
         if ($first) {
-            return $first->class;
+            if ($first->object instanceof DatabaseObjectList) {
+                return $first->object->objectClassName;
+            }
+
+            if ($first->object instanceof DatabaseObjectEditor) {
+                return call_user_func([get_class($first->object), 'getBaseClass']);
+            }
+
+            return get_class($first->object);
         }
 
         return '';
