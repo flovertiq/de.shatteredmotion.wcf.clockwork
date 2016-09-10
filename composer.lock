@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "cc36636e2827fba0b3c92b6ef279e4cc",
-    "content-hash": "3b4d2d5ac236b36fba97670dd58372c1",
+    "hash": "eae29f634145fadaa61c131074f0247d",
+    "content-hash": "ac70b31470efcc2f04c00b56a24913ec",
     "packages": [
         {
             "name": "itsgoingd/clockwork",

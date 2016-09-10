@@ -1,5 +1,4 @@
 {
-    "name": "shatteredmotion/de.shatteredmotion.wcf.clockwork",
     "require": {
         "itsgoingd/clockwork": "^1.12"
     }
