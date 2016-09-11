@@ -50,13 +50,13 @@ class DatabaseDataSource extends DataSource
         $this->databaseQueries[] = [
             'query' => $this->createRunnableQuery($query, $parameters),
             'duration' => $duration,
-            'model' => $this->guessModelName()
+            'model' => $this->guessModelName(),
         ];
     }
 
     private function createRunnableQuery($query, array $parameters)
     {
-        /** @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L286 */
+        /* @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L286 */
         $i = 0;
         if (!array_key_exists(0, $parameters) && array_key_exists(1, $parameters)) {
             $i = 1;
@@ -69,7 +69,7 @@ class DatabaseDataSource extends DataSource
             }
 
             $value = array_key_exists($i, $parameters) ? $parameters[$i] : $parameters[$key];
-            $i++;
+            ++$i;
 
             return self::escapeParameter($value);
         }, $query);
@@ -79,7 +79,7 @@ class DatabaseDataSource extends DataSource
 
     private static function escapeParameter($parameter)
     {
-        /** @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L245 */
+        /* @see https://github.com/doctrine/DoctrineBundle/blob/c9e8f7a47f32bb6a48fa235ab55327fec633e234/Twig/DoctrineExtension.php#L245 */
         switch (true) {
             case is_string($parameter):
                 return "'".addslashes($parameter)."'";
@@ -88,7 +88,7 @@ class DatabaseDataSource extends DataSource
                 return 'NULL';
 
             case is_bool($parameter):
-                return ($parameter ? '1' : '0');
+                return $parameter ? '1' : '0';
 
             default:
                 return $parameter;
@@ -102,8 +102,8 @@ class DatabaseDataSource extends DataSource
         // name, but rather the last model involved in retrieving the data from
         // the database.
         $stackTrace = new StackTrace();
-        $first = $stackTrace->first(function(StackFrame $frame) {
-            return ($frame->object instanceof DatabaseObject || $frame->object instanceof DatabaseObjectList);
+        $first = $stackTrace->first(function (StackFrame $frame) {
+            return $frame->object instanceof DatabaseObject || $frame->object instanceof DatabaseObjectList;
         });
 
         if ($first) {

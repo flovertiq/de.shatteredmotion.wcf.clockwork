@@ -1,5 +1,14 @@
 <?php
 
+/*
+ * This file is part of the "Clockwork for WoltLab Suite Core" package.
+ *
+ * (c) Florian Frantzen <shatteredmotion@icloud.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace wcf\util;
 
 use Psr\Log\LogLevel;
@@ -41,7 +50,7 @@ final class ClockworkUtil
             return;
         }
 
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         Clockwork::getInstance()->getWSCDataSource()->getTimeline()->startEvent($name, $description, $time, $data);
     }
 
@@ -60,7 +69,7 @@ final class ClockworkUtil
             return;
         }
 
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         Clockwork::getInstance()->getWSCDataSource()->getTimeline()->endEvent($name);
     }
 
@@ -74,7 +83,7 @@ final class ClockworkUtil
             LogLevel::WARNING,
             LogLevel::NOTICE,
             LogLevel::INFO,
-            LogLevel::DEBUG
+            LogLevel::DEBUG,
         ];
 
         if (in_array($name, $logLevels, true)) {

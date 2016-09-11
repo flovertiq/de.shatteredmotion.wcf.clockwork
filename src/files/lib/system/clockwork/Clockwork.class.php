@@ -114,7 +114,7 @@ class Clockwork extends SingletonFactory
         // have to skip those from the url returned by the link handler. This
         // requires the clockwork endpoint to be available under the current
         // domain, however. We sadly can't do anything about it.
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         $url = LinkHandler::getInstance()->getLink('Clockwork', ['clockworkId' => '', 'forceFrontend' => true]);
         $parsedUrl = parse_url($url);
 

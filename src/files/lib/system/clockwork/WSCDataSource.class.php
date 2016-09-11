@@ -38,7 +38,7 @@ class WSCDataSource extends DataSource
      */
     public function resolve(Request $request)
     {
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         $request->controller = RequestHandler::getInstance()->getActiveRequest()->getClassName();
         $request->timelineData = array_merge($request->timelineData, $this->timeline->finalize($request->time));
 

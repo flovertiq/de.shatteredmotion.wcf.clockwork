@@ -201,7 +201,7 @@ final class ClockworkTemplateEngineProxy extends TemplateEngine
             'metaData' => $this->templateEngine->getMetaData($templateName, $this->templateEngine->getMetaDataFilename($templateName)),
             'variables' => $currentVariables,
         ];
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         Clockwork::getInstance()->getTemplateDataSource()->addViewEvent($application.'.'.$templateName, $data);
 
         return $returnValue;
@@ -302,7 +302,7 @@ final class ClockworkTemplateEngineProxy extends TemplateEngine
             'metaData' => $this->templateEngine->getMetaData($templateName, $this->templateEngine->getMetaDataFilename($templateName)),
             'variables' => $currentVariables,
         ];
-        /** @noinspection ExceptionsAnnotatingAndHandlingInspection */
+        /* @noinspection ExceptionsAnnotatingAndHandlingInspection */
         Clockwork::getInstance()->getTemplateDataSource()->addViewEvent($application.'.'.$templateName, $data);
     }
 
