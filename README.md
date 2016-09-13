@@ -11,6 +11,8 @@ kinds of information useful for debugging and profiling your WSC application,
 including information on headers, GET and POST data, cookies, session data,
 database queries, routes, visualisation of application runtime and more.
 
+![Example of Clockwork in action](docs/images/promo.png)
+
 Installation
 ------------
 
